@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Builder Pattern/Builder Pattern.csproj" />
+  <Project Path="Prototype Pattern/Prototype Pattern.csproj" />
+  <Project Path="Single Tone Design Pettern/Single Tone Design Pettern.csproj" />
+</Solution>
