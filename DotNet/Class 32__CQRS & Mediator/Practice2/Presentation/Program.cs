@@ -7,9 +7,7 @@ using Microsoft.EntityFrameworkCore;
 using Serilog;
 
 
-Log.Logger = new LoggerConfiguration()
-    .WriteTo.File("Logs/web-log-.log", rollingInterval: RollingInterval.Day)
-    .CreateBootstrapLogger();
+
 
 
 var builder = WebApplication.CreateBuilder(args);
