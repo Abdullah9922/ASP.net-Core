@@ -6,7 +6,7 @@ namespace Builder_Pattern
 {
     public class CardBuilder
     {
-        private readonly Card _card;
+        private readonly Card _card; // abc
 
         public CardBuilder()
         {
@@ -15,7 +15,7 @@ namespace Builder_Pattern
 
         
 
-        public CardBuilder SetBackgroundColor(string color)
+        public CardBuilder   SetBackgroundColor(string color)
         {
             _card.BackgroundColor = color;
             return this;
