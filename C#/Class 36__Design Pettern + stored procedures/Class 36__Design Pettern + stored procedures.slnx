@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="Factory Pattern (Payment System)/Factory Pattern (Payment System).csproj" />
   <Project Path="Factory Pettern (Enemy Creator)/Factory Pettern (Enemy Creator).csproj" />
   <Project Path="Factory Pettern (Send Notification)/Factory Pettern (Send Notification).csproj" />
   <Project Path="Factory Pettern 1/Factory Pettern 1.csproj" />
