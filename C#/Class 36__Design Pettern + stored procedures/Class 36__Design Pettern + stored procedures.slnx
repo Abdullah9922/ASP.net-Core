@@ -1,4 +1,6 @@
 <Solution>
+  <Project Path="Abstract Factory Pettern/Abstract Factory Pettern.csproj" Id="3734f815-1cbe-4154-b31e-fdccfa4492cc" />
+  <Project Path="Abstract FactoryPettern/Abstract FactoryPettern.csproj" Id="49eae7e6-3343-49c5-96cf-ca0a183c1037" />
   <Project Path="Factory Pattern (Payment System)/Factory Pattern (Payment System).csproj" />
   <Project Path="Factory Pettern (Enemy Creator)/Factory Pettern (Enemy Creator).csproj" />
   <Project Path="Factory Pettern (Send Notification)/Factory Pettern (Send Notification).csproj" />
