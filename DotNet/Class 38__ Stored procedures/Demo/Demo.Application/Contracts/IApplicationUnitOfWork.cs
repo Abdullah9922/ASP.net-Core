@@ -10,5 +10,6 @@ namespace Demo.Application.Contracts
     {
         IStudentRepositroy StudentRepositroy { get; }
         ITeacherRepository TeacherRepositroy { get; }
+        ISqlUtility SqlUtility { get; }
     }
 }

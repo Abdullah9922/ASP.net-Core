@@ -11,11 +11,13 @@ namespace Demo.Infrastructure.Data
     {
         public IStudentRepositroy StudentRepositroy { get; }
         public ITeacherRepository TeacherRepositroy { get; }
+        public ISqlUtility SqlUtility { get; }
 
-        public ApplicationUnitOfWork(ApplicatonDbContext context, IStudentRepositroy studentRepositroy, ITeacherRepository teacherRepository) : base(context)
+        public ApplicationUnitOfWork(ApplicatonDbContext context, IStudentRepositroy studentRepositroy, ITeacherRepository teacherRepository ) : base(context)
         {
             StudentRepositroy = studentRepositroy;
             TeacherRepositroy = teacherRepository;
+            SqlUtility = new SqlUtility(context.Database.GetDbConnection());
         }
     }
 }
