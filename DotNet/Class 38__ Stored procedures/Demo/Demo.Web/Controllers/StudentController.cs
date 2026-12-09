@@ -52,5 +52,20 @@ namespace Demo.Web.Controllers
 
             return RedirectToAction("Index");
         }
+
+        public async Task<IActionResult> TestQuerySP()
+        {
+            var query = new GetAllStudentsByPagingSPQuery
+            {
+                Name = null,
+                AgeFrom = null,
+                AgeTo = null,
+                SortText = "Id asc",
+                PageIndex = 1,
+                PageSize = 10
+            };
+            var result = await _mediator.SendQueryAsync(query);
+            return RedirectToAction("Index");
+        }
     }
 }

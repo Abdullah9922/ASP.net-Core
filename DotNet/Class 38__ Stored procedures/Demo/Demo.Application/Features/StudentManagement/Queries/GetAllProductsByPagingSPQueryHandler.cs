@@ -19,7 +19,7 @@ namespace Demo.Application.Features.StudentManagement.Queries
         public async Task<(IList<StudentDTO>, int, int)> Handle(GetAllStudentsByPagingSPQuery query,
             CancellationToken cancellationToken)
         {
-            var storedProcedureName = "GetProducts";
+            var storedProcedureName = "GetStudents";
 
             var output = await _unitOfWork.SqlUtility.QueryWithStoredProcedureAsync<StudentDTO>(
                 storedProcedureName,
@@ -28,7 +28,7 @@ namespace Demo.Application.Features.StudentManagement.Queries
                     { "Name", query.Name ?? (object)DBNull.Value },
                     { "AgeFrom", query.AgeFrom ?? (object)DBNull.Value },
                     { "AgeTo", query.AgeTo ?? (object)DBNull.Value },
-                    { "SortText", query.SortText ?? (object)DBNull.Value },
+                    { "OrderBy", query.SortText ?? (object)DBNull.Value },
                     { "PageIndex", query.PageIndex ?? (object)DBNull.Value },
                     { "PageSize", query.PageSize ?? (object)DBNull.Value },
                 },
