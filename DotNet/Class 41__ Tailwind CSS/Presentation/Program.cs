@@ -1,8 +1,10 @@
+using Application.Contracts;
+using Cortex.Mediator.DependencyInjection;
+using Infrastructure.Data;
+using Infrastructure.Extensions;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Serilog;
-using Infrastructure.Extensions;
-using Infrastructure.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -30,6 +32,13 @@ builder.Host.UseSerilog((context, lc) => lc
 
 #region Dependency Injection Configuration
 builder.Services.AddDependency();
+#endregion
+
+#region Cortex Mediator Configuration
+builder.Services.AddCortexMediator(
+    new[] { typeof(Program), typeof(IApplicationUnitOfWork) },
+    options => options.AddDefaultBehaviors()
+);
 #endregion
 
 

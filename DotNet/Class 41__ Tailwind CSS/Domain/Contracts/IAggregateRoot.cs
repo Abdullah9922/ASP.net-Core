@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Domain.Contracts
 {
-    public interface IAggregateRoot<TKey>
+    public interface IAggregateRoot<TKey> where TKey : IComparable<TKey>
     {
         Guid Id { get; }
     }

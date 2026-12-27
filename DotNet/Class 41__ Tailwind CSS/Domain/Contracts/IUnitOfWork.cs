@@ -7,5 +7,6 @@ namespace Domain.Contracts
     public interface IUnitOfWork
     {
         void Save();
+        Task SaveAsync(CancellationToken cancellationToken);
     }
 }

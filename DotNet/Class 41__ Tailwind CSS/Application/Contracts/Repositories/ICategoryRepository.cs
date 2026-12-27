@@ -1,4 +1,5 @@
-﻿using Domain.Contracts;
+﻿using Demo.Domain.Contracts;
+using Domain.Contracts;
 using Domain.Entities;
 using System;
 using System.Collections.Generic;

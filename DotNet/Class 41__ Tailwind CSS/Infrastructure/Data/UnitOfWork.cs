@@ -23,5 +23,10 @@ namespace Infrastructure.Data
         {
             _dbContext.SaveChanges();
         }
+
+        public async Task SaveAsync(CancellationToken cancellationToken)
+        {
+            await _dbContext.SaveChangesAsync(cancellationToken);
+        }
     }
 }
