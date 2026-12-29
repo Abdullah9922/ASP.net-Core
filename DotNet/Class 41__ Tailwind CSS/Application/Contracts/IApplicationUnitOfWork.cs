@@ -1,4 +1,5 @@
 ﻿using Application.Contracts.Repositories;
+using Demo.Application.Contracts;
 using Domain.Contracts;
 using System;
 using System.Collections.Generic;
@@ -10,5 +11,6 @@ namespace Application.Contracts
     {
         IProductRepository ProductRepository { get; }
         ICategoryRepository CategoryRepository { get; }
+        ISqlUtility SqlUtility { get; }
     }
 }
