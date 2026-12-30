@@ -16,7 +16,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261229155252_GetProductsSP3";
+    public override string LastMigrationId => "20261230064637_AddCategory";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -37,26 +37,33 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("datetime2");
 
                 b.Property<string>("Description")
-                    .HasColumnType("nvarchar(max)");
+                    .HasMaxLength(1000)
+                    .HasColumnType("nvarchar(1000)");
 
                 b.Property<string>("ImagePath")
-                    .HasColumnType("nvarchar(max)");
+                    .HasMaxLength(500)
+                    .HasColumnType("nvarchar(500)");
 
                 b.Property<bool>("IsVisible")
                     .HasColumnType("bit");
 
                 b.Property<string>("Name")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasMaxLength(200)
+                    .HasColumnType("nvarchar(200)");
 
                 b.Property<string>("Slug")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasMaxLength(200)
+                    .HasColumnType("nvarchar(200)");
 
                 b.Property<DateTime>("UpdatedAt")
                     .HasColumnType("datetime2");
 
                 b.HasKey("Id");
+
+                b.HasIndex("Slug")
+                    .IsUnique();
 
                 b.ToTable("Categories");
             });

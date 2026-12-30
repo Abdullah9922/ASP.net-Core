@@ -2,6 +2,8 @@
 using Application.Contracts.Repositories;
 using Demo.Application.Contracts;
 using Demo.Infrastructure.Data;
+using Domain.Entities;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
@@ -23,4 +25,4 @@ namespace Infrastructure.Data
             SqlUtility = new SqlUtility(context.Database.GetDbConnection());
         }
     }
-}
+ }
