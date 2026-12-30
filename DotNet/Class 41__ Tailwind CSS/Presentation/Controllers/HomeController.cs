@@ -1,6 +1,7 @@
 using Application.Features.ProductManagement.Commands;
 using Application.Features.ProductManagement.Queries;
 using Cortex.Mediator;
+using Demo.Application.Features.ProductManagement.Queries;
 using Domain.Entities;
 using Microsoft.AspNetCore.Mvc;
 using Presentation.Models;
@@ -10,9 +11,13 @@ namespace Presentation.Controllers
 {
     public class HomeController : Controller
     {
+        private readonly ILogger<HomeController> _logger;
         private readonly IMediator _mediator;
-        public HomeController(IMediator mediator)
+
+        public HomeController( ILogger<HomeController> logger,
+            IMediator mediator)
         {
+            _logger = logger;
             _mediator = mediator;
         }
         public IActionResult Index()
@@ -47,6 +52,21 @@ namespace Presentation.Controllers
 
             var query = new GetProductByIdQurey() { Id = Id};
             var product = await _mediator.SendQueryAsync(query);
+            return RedirectToAction("Index");
+        }
+
+        public async Task<IActionResult> TestQuerySP()
+        {
+            var query = new GetAllProductsByPagingSPQuery
+            {
+                Name = "2",
+                PriceFrom = null,
+                PriceTo = null,
+                SortText = "Id asc",
+                PageIndex = 1,
+                PageSize = 10
+            };
+            var result = await _mediator.SendQueryAsync(query);
             return RedirectToAction("Index");
         }
     }
