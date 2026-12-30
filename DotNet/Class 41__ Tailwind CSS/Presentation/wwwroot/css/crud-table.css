@@ -1,0 +1,270 @@
+/* Shared Tabulator theme for Admin CRUD list pages (Categories, Products, ...).
+   Loaded by Index views next to tabulator.min.css. Every rule is scoped under
+   .tabulator.crud-table, which outranks tabulator.min.css by one class.
+   The mounting <div> in the view must have class "crud-table". */
+
+.tabulator.crud-table {
+    --ct-canvas: #F9FAFB; /* gray-50  header + hovered rows        */
+    --ct-line: #F3F4F6; /* gray-100 dividers                     */
+    --ct-border: #D1D5DB; /* gray-300 control borders              */
+    --ct-text: #374151; /* gray-700 body text + control labels   */
+    --ct-muted: #6B7280; /* gray-500 column titles, secondary     */
+    --ct-idle: #9CA3AF; /* gray-400 idle sort icon               */
+    --ct-primary: #2563EB; /* blue-600  current page                */
+    --ct-primary-strong: #1D4ED8; /* blue-700  current page, hovered       */
+    --ct-selected: #EFF6FF; /* blue-50   selected rows               */
+
+    border: 0; /* the surrounding card draws the border */
+    background: none;
+    overflow: visible;
+    transform: none;
+}
+
+    /* Header: gray-50 bar, uppercase gray-500 titles, 12/16 padding like the index table */
+    .tabulator.crud-table .tabulator-header {
+        border-bottom: 1px solid var(--ct-line);
+        background: var(--ct-canvas);
+        color: var(--ct-muted);
+        font-weight: 500;
+    }
+
+        .tabulator.crud-table .tabulator-header .tabulator-col {
+            background: var(--ct-canvas);
+            border-right: 0;
+        }
+
+            .tabulator.crud-table .tabulator-header .tabulator-col .tabulator-col-content {
+                padding: 12px 16px;
+            }
+
+            .tabulator.crud-table .tabulator-header .tabulator-col:first-child .tabulator-col-content {
+                padding-right: 8px;
+            }
+
+            .tabulator.crud-table .tabulator-header .tabulator-col:last-child .tabulator-col-content {
+                padding-left: 8px;
+            }
+
+            .tabulator.crud-table .tabulator-header .tabulator-col .tabulator-col-title {
+                width: auto;
+                min-width: 0;
+                font-size: 12px;
+                line-height: 16px;
+                font-weight: 500;
+                text-transform: uppercase;
+                letter-spacing: .05em;
+            }
+
+            .tabulator.crud-table .tabulator-header .tabulator-col.tabulator-sortable.tabulator-col-sorter-element:hover {
+                background: var(--ct-line);
+            }
+
+            .tabulator.crud-table .tabulator-header .tabulator-col .tabulator-col-title-holder {
+                display: flex;
+                align-items: center;
+            }
+
+            .tabulator.crud-table .tabulator-header .tabulator-col.tabulator-sortable .tabulator-col-title {
+                padding-right: 0;
+            }
+
+            /* Sort icon: the theme's chevrons right after the title; shown on hover, always when sorted */
+            .tabulator.crud-table .tabulator-header .tabulator-col .tabulator-col-sorter {
+                position: static;
+                margin-left: 6px;
+                color: var(--ct-idle);
+                opacity: 0;
+                transition: opacity .15s ease-out;
+            }
+
+            .tabulator.crud-table .tabulator-header .tabulator-col:hover .tabulator-col-sorter,
+            .tabulator.crud-table .tabulator-header .tabulator-col:focus-within .tabulator-col-sorter {
+                opacity: 1;
+            }
+
+            .tabulator.crud-table .tabulator-header .tabulator-col[aria-sort=ascending] .tabulator-col-sorter,
+            .tabulator.crud-table .tabulator-header .tabulator-col[aria-sort=descending] .tabulator-col-sorter {
+                color: var(--ct-text);
+                opacity: 1;
+            }
+
+    /* Rows: white, gray-100 dividers, gray-50 hover, blue-50 when selected */
+    .tabulator.crud-table .tabulator-tableholder .tabulator-table {
+        color: var(--ct-text);
+    }
+
+    .tabulator.crud-table .tabulator-row,
+    .tabulator.crud-table .tabulator-row.tabulator-row-even {
+        background-color: #fff;
+    }
+
+        .tabulator.crud-table .tabulator-row + .tabulator-row {
+            border-top: 1px solid var(--ct-line);
+        }
+
+        .tabulator.crud-table .tabulator-row.tabulator-selectable:hover {
+            background-color: var(--ct-canvas);
+        }
+
+        .tabulator.crud-table .tabulator-row.tabulator-selected,
+        .tabulator.crud-table .tabulator-row.tabulator-selected:hover {
+            background-color: var(--ct-selected);
+        }
+
+        .tabulator.crud-table .tabulator-row .tabulator-cell {
+            padding: 12px 16px;
+            border-right: 0;
+        }
+
+            .tabulator.crud-table .tabulator-row .tabulator-cell:first-child {
+                padding-right: 8px;
+            }
+
+            .tabulator.crud-table .tabulator-row .tabulator-cell:last-child {
+                padding-left: 8px;
+            }
+
+    /* Empty state (search / status filter with no matches) */
+    .tabulator.crud-table .tabulator-tableholder .tabulator-placeholder .tabulator-placeholder-contents {
+        padding: 64px 16px;
+        color: var(--ct-text);
+        font-size: 14px;
+        font-weight: 400;
+    }
+
+    /* Footer: counter on the left, "Per page" selector + pager on the right */
+    .tabulator.crud-table .tabulator-footer {
+        border-top: 1px solid var(--ct-line);
+        background: #fff;
+        color: var(--ct-muted);
+        font-weight: 400;
+    }
+
+        .tabulator.crud-table .tabulator-footer .tabulator-footer-contents {
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 12px 16px;
+        }
+
+        .tabulator.crud-table .tabulator-footer .tabulator-page-counter {
+            font-size: 14px;
+            font-weight: 400;
+        }
+
+        .tabulator.crud-table .tabulator-footer .tabulator-paginator {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 8px;
+            color: var(--ct-text);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+            .tabulator.crud-table .tabulator-footer .tabulator-paginator > label {
+                margin-right: 4px;
+                font-weight: 400;
+                color: var(--ct-muted);
+            }
+
+        /* Page size: matches the toolbar's form-select */
+        .tabulator.crud-table .tabulator-footer .tabulator-page-size {
+            appearance: none;
+            -webkit-appearance: none;
+            display: inline-block;
+            height: 32px;
+            margin: 0 8px 0 0;
+            padding: 4px 2.25rem 4px 12px;
+            border: 1px solid var(--ct-border);
+            border-radius: 6px;
+            background-color: #fff;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3E");
+            background-position: right 8px center;
+            background-repeat: no-repeat;
+            background-size: 1.25em 1.25em;
+            color: var(--ct-text);
+            font-size: 14px;
+            font-weight: 400;
+            cursor: pointer;
+        }
+
+            .tabulator.crud-table .tabulator-footer .tabulator-page-size:focus {
+                outline: 2px solid transparent;
+                outline-offset: 2px;
+                border-color: var(--ct-primary);
+                box-shadow: inset 0 0 0 1px var(--ct-primary);
+            }
+
+        /* Pager buttons: 32px outlined squares, the current page solid blue */
+        .tabulator.crud-table .tabulator-footer .tabulator-pages {
+            display: inline-flex;
+            gap: 8px;
+            margin: 0;
+        }
+
+        .tabulator.crud-table .tabulator-footer .tabulator-page {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 32px;
+            height: 32px;
+            margin: 0;
+            padding: 0 8px;
+            border: 1px solid var(--ct-border);
+            border-radius: 6px;
+            background: #fff;
+            color: var(--ct-text);
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+            .tabulator.crud-table .tabulator-footer .tabulator-page svg {
+                display: block;
+                width: 16px;
+                height: 16px;
+            }
+
+            .tabulator.crud-table .tabulator-footer .tabulator-page:focus-visible {
+                outline: 2px solid var(--ct-primary);
+                outline-offset: 2px;
+            }
+
+            .tabulator.crud-table .tabulator-footer .tabulator-page:disabled {
+                opacity: .5;
+                cursor: not-allowed;
+            }
+
+            .tabulator.crud-table .tabulator-footer .tabulator-page:not(disabled):hover {
+                background: var(--ct-canvas);
+                color: var(--ct-text);
+            }
+
+            .tabulator.crud-table .tabulator-footer .tabulator-page.active,
+            .tabulator.crud-table .tabulator-footer .tabulator-page.active:not(disabled):hover {
+                border-color: var(--ct-primary);
+                background: var(--ct-primary);
+                color: #fff;
+            }
+
+                .tabulator.crud-table .tabulator-footer .tabulator-page.active:not(disabled):hover {
+                    background: var(--ct-primary-strong);
+                }
+
+@@media (prefers-reduced-motion: reduce) {
+    .tabulator.crud-table .tabulator-header .tabulator-col .tabulator-col-sorter {
+        transition: none;
+    }
+}
+
+/* Indeterminate state for the "select all" checkbox (forms plugin has no rule for it) */
+.form-checkbox:indeterminate {
+    background-color: currentColor;
+    border-color: transparent;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='white' stroke-width='2' stroke-linecap='round' d='M4 8h8'/%3e%3c/svg%3E");
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+}

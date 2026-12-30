@@ -2,6 +2,7 @@ using Application.Contracts;
 using Cortex.Mediator.DependencyInjection;
 using Infrastructure.Data;
 using Infrastructure.Extensions;
+using Mapster;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Serilog;
@@ -41,6 +42,10 @@ builder.Services.AddCortexMediator(
 );
 #endregion
 
+#region Mapster Configuration
+builder.Services.AddMapster();
+#endregion
+
 
 var app = builder.Build();
 
@@ -62,6 +67,10 @@ app.UseRouting();
 app.UseAuthorization();
 
 app.MapStaticAssets();
+
+app.MapControllerRoute(
+    name: "areas",
+    pattern: "{area:exists}/{controller=Home}/{action=Index}/{id?}");
 
 app.MapControllerRoute(
     name: "default",

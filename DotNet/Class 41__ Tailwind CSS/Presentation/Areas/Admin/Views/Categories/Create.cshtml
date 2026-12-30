@@ -1,0 +1,158 @@
+﻿@model Demo.Web.Areas.Admin.Models.CategoryFormModel
+@{
+    ViewData["Title"] = "Add Category";
+}
+
+@section HeadContent {
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+}
+
+<main class="flex-1 p-6 pb-0 overflow-auto">
+    <div class="flex min-h-full flex-col">
+        <header class="mb-6">
+            <a asp-action="Index" asp-controller="Categories" asp-area="Admin" class="inline-flex items-center text-sm font-medium text-gray-500 hover:text-gray-700 mb-2">
+                <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                </svg>
+                Categories
+            </a>
+            <h2 class="text-2xl font-bold text-gray-800">Add category</h2>
+            <p class="text-gray-500 mt-1">Create a new category to organize products in your storefront.</p>
+        </header>
+
+        <form asp-action="Create" asp-controller="Categories" asp-area="Admin" method="post" enctype="multipart/form-data" id="category-form" data-crud-form data-preview-base="example.com/collections/" data-preview-fallback="new-category" data-name-required="Enter a name for this category." data-slug-required="Enter a slug for the category URL." class="flex flex-1 flex-col gap-6" novalidate>
+            <input type="hidden" id="remove-image" name="RemoveImage" value="false" />
+
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div class="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
+                    <ul class="list-disc pl-5">
+                        @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                        {
+                            <li>@error.ErrorMessage</li>
+                        }
+                    </ul>
+                </div>
+            }
+
+            <div class="flex flex-1 flex-col gap-6 lg:flex-row">
+                <div class="min-w-0 space-y-6 lg:flex-[2]">
+                    <!-- Details -->
+                    <section class="bg-white rounded-lg shadow-sm border border-gray-100" aria-labelledby="details-title">
+                        <div class="p-4 border-b border-gray-100">
+                            <h3 id="details-title" class="text-lg font-semibold text-gray-800">Details</h3>
+                        </div>
+                        <div class="p-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="name" class="block text-sm font-medium text-gray-700">Name</label>
+                                <input type="text" id="name" name="Name" value="@Model.Name" placeholder="e.g. Laptops" aria-describedby="name-help name-error" class="form-input mt-1 w-full rounded-md border-gray-300 text-sm text-gray-800 placeholder-gray-400 focus:border-blue-500 focus:ring-blue-500">
+                                <p id="name-help" class="mt-1 text-xs text-gray-500">Shown in your storefront menu and category page.</p>
+                                <p id="name-error" class="hidden mt-1 text-sm text-red-600"></p>
+                            </div>
+                            <div>
+                                <label for="slug" class="block text-sm font-medium text-gray-700">Slug</label>
+                                <input type="text" id="slug" name="Slug" value="@Model.Slug" placeholder="laptops" spellcheck="false" autocomplete="off" aria-describedby="slug-help slug-error" class="form-input mt-1 w-full rounded-md border-gray-300 text-sm text-gray-800 placeholder-gray-400 focus:border-blue-500 focus:ring-blue-500">
+                                <p id="slug-help" class="mt-1 text-xs text-gray-500">Lowercase letters, numbers and dashes. Generated from the name until you edit it.</p>
+                                <p id="slug-error" class="hidden mt-1 text-sm text-red-600"></p>
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label for="description" class="block text-sm font-medium text-gray-700">Description <span class="font-normal text-gray-400">(optional)</span></label>
+                                <textarea id="description" name="Description" rows="4" placeholder="What will shoppers find here?" aria-describedby="description-help" class="form-textarea mt-1 w-full rounded-md border-gray-300 px-3 text-sm text-gray-800 placeholder-gray-400 focus:border-blue-500 focus:ring-blue-500">@Model.Description</textarea>
+                                <p id="description-help" class="mt-1 text-xs text-gray-500">Shown at the top of the category page. Leave empty to hide it.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Category image -->
+                    <section class="bg-white rounded-lg shadow-sm border border-gray-100" aria-labelledby="image-title">
+                        <div class="p-4 border-b border-gray-100">
+                            <h3 id="image-title" class="text-lg font-semibold text-gray-800">Category image</h3>
+                        </div>
+                        <div class="p-4">
+                            <div id="image-field">
+                                <label id="image-empty" for="image" class="flex h-40 cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed border-gray-300 text-center transition-colors hover:border-gray-400 hover:bg-gray-50 focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-500">
+                                    <svg class="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                                    </svg>
+                                    <p class="mt-2 text-sm font-medium text-gray-700">Upload an image</p>
+                                    <p class="mt-1 text-xs text-gray-500">PNG or JPG, 1200 &times; 400 px recommended</p>
+                                </label>
+                                <div id="image-preview" class="hidden relative h-40 overflow-hidden rounded-lg border border-gray-200 bg-gray-100">
+                                    <img id="image-img" alt="Category image preview" class="h-full w-full object-cover">
+                                    <div class="absolute inset-x-0 bottom-0 flex items-center justify-between bg-white/90 px-3 py-2 text-sm">
+                                        <span id="image-file" class="truncate text-gray-700"></span>
+                                        <span class="ml-3 flex shrink-0 items-center gap-3">
+                                            <button type="button" id="image-replace" class="font-medium text-gray-600 hover:text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded">Replace</button>
+                                            <button type="button" id="image-remove" class="font-medium text-red-600 hover:text-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 rounded">Remove</button>
+                                        </span>
+                                    </div>
+                                </div>
+                                <input type="file" id="image" name="Image" accept="image/png,image/jpeg" aria-describedby="image-help" class="sr-only">
+                            </div>
+                            <p id="image-help" class="mt-2 text-xs text-gray-500">Shown at the top of the category page. Optional.</p>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="min-w-0 space-y-6 lg:flex-1">
+                    <!-- Visibility -->
+                    <section class="bg-white rounded-lg shadow-sm border border-gray-100" aria-labelledby="visibility-title">
+                        <div class="p-4 border-b border-gray-100">
+                            <h3 id="visibility-title" class="text-lg font-semibold text-gray-800">Visibility</h3>
+                        </div>
+                        <div class="p-4 space-y-3">
+                            <label class="block cursor-pointer rounded-md border border-gray-300 p-3 transition-colors hover:bg-gray-50 has-[:checked]:border-blue-500 has-[:checked]:bg-blue-50">
+                                <span class="flex items-start">
+                                    <input type="radio" name="IsVisible" value="true" checked="@Model.IsVisible" class="form-radio mt-0.5 h-4 w-4 text-blue-600 focus:ring-blue-500">
+                                    <span class="ml-3">
+                                        <span class="block text-sm font-medium text-gray-800">Visible</span>
+                                        <span class="block mt-0.5 text-xs text-gray-500">Shown in your storefront navigation, search and category pages.</span>
+                                    </span>
+                                </span>
+                            </label>
+                            <label class="block cursor-pointer rounded-md border border-gray-300 p-3 transition-colors hover:bg-gray-50 has-[:checked]:border-blue-500 has-[:checked]:bg-blue-50">
+                                <span class="flex items-start">
+                                    <input type="radio" name="IsVisible" value="false" checked="@(!Model.IsVisible)" class="form-radio mt-0.5 h-4 w-4 text-blue-600 focus:ring-blue-500">
+                                    <span class="ml-3">
+                                        <span class="block text-sm font-medium text-gray-800">Hidden</span>
+                                        <span class="block mt-0.5 text-xs text-gray-500">Left out of your storefront menu and search. The page stays reachable by its URL.</span>
+                                    </span>
+                                </span>
+                            </label>
+                        </div>
+                    </section>
+
+                    <!-- Live storefront preview -->
+                    <section class="bg-white rounded-lg shadow-sm border border-gray-100" aria-labelledby="preview-title">
+                        <div class="p-4 border-b border-gray-100 flex items-center justify-between">
+                            <h3 id="preview-title" class="text-lg font-semibold text-gray-800">Storefront preview</h3>
+                            <span class="text-xs font-medium text-gray-400 uppercase tracking-wider">Live</span>
+                        </div>
+                        <div class="p-4 space-y-4">
+                            <div>
+                                <p class="text-xs font-medium text-gray-500 uppercase tracking-wider">Storefront URL</p>
+                                <p id="preview-url" class="mt-2 break-words text-sm text-blue-600"></p>
+                            </div>
+                            <div>
+                                <p class="text-xs font-medium text-gray-500 uppercase tracking-wider">Storefront menu</p>
+                                <p id="preview-nav" class="mt-2 text-sm text-gray-700"></p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <!-- Actions (stays in reach while the form scrolls) -->
+            <div class="sticky bottom-0 z-10 -mx-6 flex flex-wrap items-center justify-end gap-3 border-t border-gray-100 bg-white px-6 py-4">
+                <p id="dirty-note" class="mr-auto hidden flex items-center text-sm text-gray-500"><span class="mr-2 h-2 w-2 rounded-full bg-yellow-400" aria-hidden="true"></span>Unsaved changes</p>
+                <a asp-action="Index" asp-controller="Categories" asp-area="Admin" class="inline-flex items-center rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">Cancel</a>
+                <button type="submit" name="action" value="save-new" class="inline-flex items-center rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">Save &amp; add another</button>
+                <button type="submit" name="action" value="save" class="inline-flex items-center rounded-md border border-transparent bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">Save category</button>
+            </div>
+        </form>
+    </div>
+</main>
+
+@section Scripts {
+    <script src="~/js/crud/crud-form.js" asp-append-version="true"></script>
+}
