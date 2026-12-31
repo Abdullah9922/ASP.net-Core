@@ -10,7 +10,7 @@ namespace Demo.Web.Areas.Admin.Models
         public string Name { get; set; } = string.Empty;
         [Required(ErrorMessage = "Enter a slug for this category URL.")]
         [StringLength(200, ErrorMessage = "Slug cannot be longer than 200 characters.")]
-        [RegularExpression(@"^[a-z0-9]+$", ErrorMessage = "Slug can only contain lowercase letters, numbers, and dashes.")]
+        [RegularExpression(@"^[a-z0-9-]+$", ErrorMessage = "Slug can only contain lowercase letters, numbers, and dashes.")]
         public string Slug { get; set; }
         public string? Description { get; set; }
         public bool IsVisible { get; set; } = true;
