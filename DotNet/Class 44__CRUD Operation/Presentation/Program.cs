@@ -1,5 +1,6 @@
 using Application.Contracts;
 using Cortex.Mediator.DependencyInjection;
+using Infrastructure.Data;
 using Infrastructure.Extensions;
 using Infrastucture.Data;
 using Mapster;
@@ -24,6 +25,7 @@ try
 
     builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = true)
         .AddEntityFrameworkStores<ApplicationDbContext>();
+
     builder.Services.AddControllersWithViews();
 
 

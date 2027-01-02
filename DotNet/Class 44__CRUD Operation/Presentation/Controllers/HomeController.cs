@@ -15,7 +15,7 @@ namespace Presentation.Controllers
 
         public HomeController(IMediator meaditor)
         {
-            _mediatior = meaditor ;
+            _mediatior = meaditor;
         }
         public IActionResult Index()
         {

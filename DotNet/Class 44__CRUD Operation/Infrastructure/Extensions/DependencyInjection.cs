@@ -18,6 +18,7 @@ namespace Infrastructure.Extensions
 
             services.AddScoped<IProductRepository, ProductRepository>();
             services.AddScoped<ICategoryRepository, CategoryRepository>();
+            services.AddScoped<ISqlUtility, SqlUtility>();
         }
     }
 }
